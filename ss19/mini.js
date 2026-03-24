@@ -48,65 +48,26 @@ let products = [
     description: "Bọc dù, hỗ trợ sạc nhanh.",
   },
 ];
-// let listItemElement=document.getElementById("products-grid")
 
-// const renderData = () => {
-//      products = JSON.parse(localStorage.getItem("listProduct")) || products;
 
-//     products.forEach((product) => {
-//         let item_productElement = document.createElement("article");
-//         item_productElement.classList.add("card");
-//         item_productElement.innerHTML = `
-//             <div class="card-img">
-//                 <img 
-//                     src="${product.image}" 
-//                     alt="${product.name}"
-//                     loading="lazy"
-//                 />
-//             </div>
-//             <div class="card-body">
-//                 <h3 class="card-title">${product.name}</h3>
-//                 <p class="card-desc">${product.description}</p>
-//                 <div class="card-footer">
-//                     <div class="price">${product.price} VND</div>
-//                     <button class="btn btn-primary">Thêm vào giỏ</button>
-//                 </div>
-//             </div>
-//         `;
-
-//         listItemElement.appendChild(item_productElement);
-//     });
-
-//     localStorage.setItem("listProduct", JSON.stringify(products));
-
-//     handleRenderTotalProduct(products);
-// };
-
-// renderData();
 let cart = [];
-
-// Load từ localStorage
 products = JSON.parse(localStorage.getItem("listProduct")) || products;
 cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-// Elements chính
 const productsGrid = document.getElementById("products-grid");
 const cartTbody = document.getElementById("cart-tbody");
 const cartEmpty = document.getElementById("cart-empty");
 const tableWrap = document.querySelector(".table-wrap");
 const clearCartBtn = document.getElementById("clear-cart-btn");
 
-// Format tiền
 let formatTien = (so) => {
   return so.toLocaleString("vi-VN") + " VND";
 }
 
-// Lưu giỏ hàng
 let luuCart = () => {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-// Hiển thị tổng số sản phẩm 
 let handleRenderTotalProduct = (danhSach) => {
   document.getElementById("product-count-badge").innerText = danhSach.length + " sản phẩm";
 }
@@ -152,7 +113,6 @@ let renderProducts = () =>  {
   handleRenderTotalProduct(products);
 }
 
-// Render giỏ hàng
 let renderCart=()=> {
   cartTbody.innerHTML = "";
 
@@ -191,7 +151,6 @@ let renderCart=()=> {
   document.getElementById("stat-total").innerText = formatTien(tongTien);
 }
 
-// Thêm vào giỏ
 let themVaoGio=(id) => {
   const sp = products.find(p => p.id === id);
   if (!sp) return;
@@ -208,7 +167,6 @@ let themVaoGio=(id) => {
   renderCart();
 }
 
-// Tăng / giảm số lượng
 let  tangGiam = (id, delta)=> {
   const item = cart.find(i => i.id === id);
   if (!item) return;
@@ -227,7 +185,6 @@ let  tangGiam = (id, delta)=> {
   renderCart();
 }
 
-// Xóa 1 item
 let  xoaItem=(id) =>{
   const item = cart.find(i => i.id === id);
   if (item && confirm(`Xóa ${item.name} thật không?`)) {
@@ -237,7 +194,6 @@ let  xoaItem=(id) =>{
   }
 }
 
-// Xóa hết giỏ
 let xoaHet=() =>  {
   if (confirm("Xóa hết giỏ hàng?\nChắc chắn chưa?")) {
     cart = [];
@@ -246,10 +202,8 @@ let xoaHet=() =>  {
   }
 }
 
-// Gắn sự kiện nút xóa hết
 clearCartBtn.onclick = xoaHet;
 
-// Chạy khi load trang
 renderProducts();
 renderCart();
 
